@@ -64,6 +64,29 @@
 
 uint16_t MarlinHAL::adc_result;
 
+void MarlinHAL::adc_enable(const pin_t pin) {
+  #if HAS_TEMP_SOC
+    if (pin == TEMP_SOC_PIN) return;
+  #endif
+  pinMode(pin, INPUT);
+}
+
+void MarlinHAL::adc_start(const pin_t pin) {
+  #if HAS_TEMP_SOC
+    if (pin == TEMP_SOC_PIN) {
+      // On STM32F4, the first temperature-channel conversion can read zero.
+      UNUSED(adc_read_value(PADC_TEMP, HAL_ADC_RESOLUTION));
+      UNUSED(adc_read_value(PADC_VREF, HAL_ADC_RESOLUTION));
+      adc_result = adc_read_value(PADC_TEMP, HAL_ADC_RESOLUTION);
+      return;
+    }
+  #endif
+  // Use PinName conversion for regular ADC pins, since STM32duino 2.x
+  // analogRead() only resolves Ax numbers.
+  const PinName pn = digitalPinToPinName(pin);
+  adc_result = pn == NC ? 0 : adc_read_value(pn, HAL_ADC_RESOLUTION);
+}
+
 // ------------------------
 // Public functions
 // ------------------------

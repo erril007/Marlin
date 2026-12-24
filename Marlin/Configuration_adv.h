@@ -1224,12 +1224,12 @@
   #define FTM_SHAPER_MZV
 
   #define FTM_DEFAULT_SHAPER_X      ftMotionShaper_MZV // Default shaper mode on X axis (NONE, ZV, ZVD, ZVDD, ZVDDD, EI, 2HEI, 3HEI, MZV)
-  #define FTM_SHAPING_DEFAULT_FREQ_X   34.5f    // (Hz) Default X peak frequency used by input shapers
+  #define FTM_SHAPING_DEFAULT_FREQ_X   37.5f    // (Hz) Default X peak frequency used by input shapers
   #define FTM_SHAPING_ZETA_X            0.1f    // Assumed X damping ratio. Higher = less shaping. See marlinfw.org/docs/features/ft_motion.html#zeta
   #define FTM_SHAPING_V_TOL_X           0.05f   // Residual X vibration allowed (EI shapers only). See marlinfw.org/docs/features/ft_motion.html#vibration-tolerance
 
   #define FTM_DEFAULT_SHAPER_Y      ftMotionShaper_MZV // Default shaper mode on Y axis
-  #define FTM_SHAPING_DEFAULT_FREQ_Y   34.5f    // (Hz) Default Y peak frequency used by input shapers
+  #define FTM_SHAPING_DEFAULT_FREQ_Y   37.5f    // (Hz) Default Y peak frequency used by input shapers
   #define FTM_SHAPING_ZETA_Y            0.1f    // Assumed Y damping ratio. Higher = less shaping. See marlinfw.org/docs/features/ft_motion.html#zeta
   #define FTM_SHAPING_V_TOL_Y           0.05f   // Residual Y vibration allowed (EI shapers only). See marlinfw.org/docs/features/ft_motion.html#vibration-tolerance
 
@@ -3722,9 +3722,9 @@
 
   #if ANY(SENSORLESS_HOMING, SENSORLESS_PROBING)
     // TMC2209, TMC2240: 0...255. Others: -64...63
-    #define X_STALL_SENSITIVITY  80
+    #define X_STALL_SENSITIVITY  100
     //#define X2_STALL_SENSITIVITY X_STALL_SENSITIVITY
-    #define Y_STALL_SENSITIVITY  80
+    #define Y_STALL_SENSITIVITY  100
     //#define Y2_STALL_SENSITIVITY Y_STALL_SENSITIVITY
     //#define Z_STALL_SENSITIVITY  255
     //#define Z2_STALL_SENSITIVITY Z_STALL_SENSITIVITY

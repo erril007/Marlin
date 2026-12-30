@@ -55,6 +55,7 @@ ResonanceGenerator::ResonanceGenerator() {}
 
 void ResonanceGenerator::start() {
   motion.home_if_needed(); // Only Home axes if needed
+  if (motion.homing_needed_error()) return;
   motion.do_z_clearance(Z_CLEARANCE_FOR_HOMING, false);
   motion.blocking_move_xy(X_CENTER, Y_CENTER);
 

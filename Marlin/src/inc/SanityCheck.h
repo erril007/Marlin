@@ -359,6 +359,13 @@ static_assert(COUNT(arm) == LOGICAL_AXES, "AXIS_RELATIVE_MODES must contain " _L
   #endif
 #endif
 
+#if ENABLED(SOFT_ENDSTOPS_REPORT_CLAMP) && !HAS_SOFTWARE_ENDSTOPS
+  #error "SOFT_ENDSTOPS_REPORT_CLAMP requires MIN_SOFTWARE_ENDSTOPS or MAX_SOFTWARE_ENDSTOPS."
+#endif
+#if ENABLED(SOFT_ENDSTOPS_REPORT_CLAMP_STATUS) && !HAS_STATUS_MESSAGE
+  #error "SOFT_ENDSTOPS_REPORT_CLAMP_STATUS requires an LCD with a status line."
+#endif
+
 #if ALL(ENDSTOPPULLUPS, ENDSTOPPULLDOWNS)
   #error "Enable only one of ENDSTOPPULLUPS or ENDSTOPPULLDOWNS."
 #elif ALL(FIL_RUNOUT_PULLUP, FIL_RUNOUT_PULLDOWN)
@@ -4819,7 +4826,7 @@ static_assert(_PLUS_TEST(3), "DEFAULT_MAX_ACCELERATION values must be positive."
  * Sanity Check for Slim LCD Menus and Probe Offset Wizard
  */
 #if ALL(SLIM_LCD_MENUS, PROBE_OFFSET_WIZARD)
-  #error "SLIM_LCD_MENUS disables 'Advanced Settings > Probe Offsets > PROBE_OFFSET_WIZARD.'"
+  #error "SLIM_LCD_MENUS is incompatible with PROBE_OFFSET_WIZARD."
 #endif
 
 /**
